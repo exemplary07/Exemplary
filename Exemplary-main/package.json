@@ -1,0 +1,9 @@
+{
+  "name": "exemplary-card-holders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EXEMPLARY storefront with Razorpay Standard Checkout serverless API routes",
+  "dependencies": {
+    "razorpay": "^2.9.6"
+  }
+}
