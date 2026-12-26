@@ -3,10 +3,22 @@ const crypto = require('crypto');
 const Razorpay = require('razorpay');
 
 const PRODUCTS = {
-  'classic-black': 59900,
-  'metallic-black': 79900,
-  'metallic-premium': 89900,
-  'signature-collection': 99900
+  'classic-black': {
+    name: 'Classic Black',
+    amount: 59900
+  },
+  'metallic-black': {
+    name: 'Metallic Black',
+    amount: 79900
+  },
+  'metallic-premium': {
+    name: 'Metallic Premium',
+    amount: 89900
+  },
+  'signature-collection': {
+    name: 'Signature Collection',
+    amount: 99900
+  }
 };
 
 module.exports = async (req, res) => {
@@ -21,12 +33,13 @@ module.exports = async (req, res) => {
     productId
   } = req.body || {};
 
+  const product = PRODUCTS[productId];
+
   if (
     !razorpay_order_id ||
     !razorpay_payment_id ||
     !razorpay_signature ||
-    !productId ||
-    !PRODUCTS[productId]
+    !product
   ) {
     return res.status(400).json({
       verified: false,
@@ -36,15 +49,18 @@ module.exports = async (req, res) => {
 
   const key_id = process.env.RAZORPAY_KEY_ID;
   const key_secret = process.env.RAZORPAY_KEY_SECRET;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!key_id || !key_secret) {
+  if (!key_id || !key_secret || !supabaseUrl || !supabaseKey) {
     return res.status(500).json({
       verified: false,
-      error: 'Payment configuration incomplete.'
+      error: 'Payment or database configuration incomplete.'
     });
   }
 
   try {
+    // Verify Razorpay signature
     const expected = crypto
       .createHmac('sha256', key_secret)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
@@ -63,10 +79,8 @@ module.exports = async (req, res) => {
       });
     }
 
-    const razorpay = new Razorpay({
-      key_id,
-      key_secret
-    });
+    // Fetch actual payment and order from Razorpay
+    const razorpay = new Razorpay({ key_id, key_secret });
 
     const [payment, order] = await Promise.all([
       razorpay.payments.fetch(razorpay_payment_id),
@@ -77,7 +91,7 @@ module.exports = async (req, res) => {
       payment.order_id !== razorpay_order_id ||
       order.id !== razorpay_order_id ||
       order.notes?.product_id !== productId ||
-      order.amount !== PRODUCTS[productId] ||
+      order.amount !== product.amount ||
       payment.amount !== order.amount ||
       payment.currency !== 'INR' ||
       order.currency !== 'INR' ||
@@ -89,10 +103,43 @@ module.exports = async (req, res) => {
       });
     }
 
+    // Save the verified order in Supabase
+    const databaseResponse = await fetch(
+      `${supabaseUrl.replace(/\/$/, '')}/rest/v1/orders?on_conflict=razorpay_payment_id`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': supabaseKey,
+          'Authorization': `Bearer ${supabaseKey}`,
+          'Prefer': 'resolution=ignore-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          razorpay_order_id,
+          razorpay_payment_id,
+          product_id: productId,
+          product_name: product.name,
+          amount: product.amount,
+          currency: 'INR',
+          order_status: 'paid'
+        })
+      }
+    );
+
+    if (!databaseResponse.ok) {
+      const errorDetails = await databaseResponse.text();
+      console.error('Supabase order save failed:', errorDetails);
+
+      return res.status(500).json({
+        verified: false,
+        error: 'Payment verified but order saving failed. Contact support.'
+      });
+    }
+
     return res.status(200).json({
       verified: true,
-      payment_id: payment.id,
-      order_id: order.id
+      payment_id: razorpay_payment_id,
+      order_id: razorpay_order_id
     });
 
   } catch (error) {
