@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="EXEMPLARY — premium minimalist card holders. Built with intent.">
 <title>EXEMPLARY — Built With Intent</title>
@@ -15,39 +15,121 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
-/* HERO PRODUCT IMAGE */
-.hero-product .product-visual {
-    overflow: hidden;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+/* HOMEPAGE HERO */
+.hero {
+    min-height: 700px;
+    gap: 35px;
 }
 
-.hero-product .product-visual img {
+.hero-product {
+    min-height: 570px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #202020 0%, #101010 48%, #080808 80%);
+}
+
+.hero-product .stage {
+    width: 100%;
+    height: 520px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.hero-product .hero-image {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center;
+    padding: 10px;
+    transform: scale(1.18);
 }
 
-/* COLLECTION PREVIEW IMAGES */
-.preview-grid .mini-art {
+.hero-product .stage-caption {
+    position: absolute;
+    bottom: 12px;
+    z-index: 2;
+}
+
+/* COLLECTION IMAGES */
+.preview-grid {
+    gap: 20px;
+}
+
+.mini-card {
+    display: block;
+    min-width: 0;
     overflow: hidden;
-    background: #111;
 }
 
-.preview-grid .mini-art img {
+.mini-art {
+    height: 290px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #252525, #090909 75%);
+}
+
+.mini-art img {
     display: block;
     width: 100%;
     height: 100%;
+    padding: 12px;
     object-fit: contain;
     object-position: center;
-    transition: transform .4s ease;
+    transition: transform .35s ease;
 }
 
-.preview-grid .mini-card:hover .mini-art img {
+.mini-card:hover .mini-art img {
     transform: scale(1.04);
+}
+
+.mini-card b {
+    margin-top: 16px;
+}
+
+@media(max-width:850px) {
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-product {
+        min-height: 440px;
+    }
+
+    .hero-product .stage {
+        height: 410px;
+    }
+}
+
+@media(max-width:620px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 20px 30px;
+    }
+
+    .hero-product {
+        min-height: 340px;
+    }
+
+    .hero-product .stage {
+        height: 320px;
+    }
+
+    .hero-product .hero-image {
+        transform: scale(1.08);
+    }
+
+    .preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-art {
+        height: 280px;
+    }
 }
 </style>
 </head>
@@ -66,8 +148,8 @@
     <nav>
         <a class="active" href="index.html">HOME</a>
         <a href="shop.html">SHOP PRODUCTS</a>
-        <a href="index.html#about">ABOUT</a>
-        <a href="index.html#support">SUPPORT</a>
+        <a href="#about">ABOUT</a>
+        <a href="#support">SUPPORT</a>
     </nav>
 
     <a class="header-cta" href="shop.html">SHOP NOW ↗</a>
@@ -103,17 +185,15 @@
 
     <div class="hero-product">
         <div class="stage">
-
-            <div class="product-visual">
-                <img
-                    src="assets/wallet-holder-hero.png"
-                    alt="EXEMPLARY Classic Black Card Holder">
-            </div>
+            <img
+                class="hero-image"
+                src="assets/wallet-holder-hero.png"
+                alt="EXEMPLARY black card holder"
+            >
 
             <div class="stage-caption">
                 THE EVERYDAY ESSENTIAL
             </div>
-
         </div>
     </div>
 
@@ -123,28 +203,32 @@
 
     <div>
         <b>◇</b>
-        <span>MINIMAL DESIGN
+        <span>
+            MINIMAL DESIGN
             <small>Nothing extra. Just intent.</small>
         </span>
     </div>
 
     <div>
         <b>⌁</b>
-        <span>EVERYDAY FUNCTION
+        <span>
+            EVERYDAY FUNCTION
             <small>Carry the essentials.</small>
         </span>
     </div>
 
     <div>
         <b>✧</b>
-        <span>SIGNATURE IDENTITY
+        <span>
+            SIGNATURE IDENTITY
             <small>Recognisable by design.</small>
         </span>
     </div>
 
     <div>
         <b>∞</b>
-        <span>TIMELESS APPROACH
+        <span>
+            TIMELESS APPROACH
             <small>Style beyond the moment.</small>
         </span>
     </div>
@@ -164,7 +248,9 @@
         and a signature silver identity.
     </p>
 
-    <a class="text-link" href="shop.html">VIEW THE COLLECTION →</a>
+    <a class="text-link" href="shop.html">
+        VIEW THE COLLECTION →
+    </a>
 
 </section>
 
@@ -176,7 +262,9 @@
             <h2>CHOOSE YOUR FINISH.</h2>
         </div>
 
-        <a class="text-link" href="shop.html">VIEW ALL PRODUCTS →</a>
+        <a class="text-link" href="shop.html">
+            VIEW ALL PRODUCTS →
+        </a>
     </div>
 
     <div class="preview-grid">
@@ -185,9 +273,10 @@
             <div class="mini-art">
                 <img
                     src="assets/metallic-black.jpg"
-                    alt="EXEMPLARY Metallic Black Card Holder"
-                    loading="lazy">
+                    alt="Metallic Black card holder"
+                >
             </div>
+
             <b>Metallic Black</b>
             <small>₹799</small>
         </a>
@@ -196,9 +285,10 @@
             <div class="mini-art">
                 <img
                     src="assets/metallic-premium.jpg"
-                    alt="EXEMPLARY Metallic Premium Card Holder"
-                    loading="lazy">
+                    alt="Metallic Premium card holder"
+                >
             </div>
+
             <b>Metallic Premium</b>
             <small>₹899</small>
         </a>
@@ -207,14 +297,16 @@
             <div class="mini-art">
                 <img
                     src="assets/signature-collection.jpg"
-                    alt="EXEMPLARY Signature Collection Card Holder"
-                    loading="lazy">
+                    alt="Signature Collection card holder"
+                >
             </div>
+
             <b>Signature Collection</b>
             <small>₹999</small>
         </a>
 
     </div>
+
 </section>
 
 <section class="support section" id="support">
@@ -229,6 +321,7 @@
     </p>
 
     <div class="support-links">
+
         <a href="mailto:exemplary07@gmail.com">
             ✉ exemplary07@gmail.com
         </a>
@@ -237,6 +330,7 @@
            target="_blank" rel="noopener">
             ☏ WhatsApp: +91 7058429595
         </a>
+
     </div>
 
 </section>
@@ -253,14 +347,17 @@
         </span>
     </a>
 
-    <span>© <span id="year"></span> EXEMPLARY. ALL RIGHTS RESERVED.</span>
+    <span>
+        © <span id="year"></span> EXEMPLARY. ALL RIGHTS RESERVED.
+    </span>
 
     <span>CARRY THE INTENT.</span>
 
 </footer>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
