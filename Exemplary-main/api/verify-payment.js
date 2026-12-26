@@ -23,7 +23,10 @@ const PRODUCTS = {
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
-    return res.status(405).json({ verified: false });
+    return res.status(405).json({
+      verified: false,
+      error: 'Method not allowed.'
+    });
   }
 
   const {
@@ -79,8 +82,11 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Fetch actual payment and order from Razorpay
-    const razorpay = new Razorpay({ key_id, key_secret });
+    // Fetch actual Razorpay payment and order
+    const razorpay = new Razorpay({
+      key_id,
+      key_secret
+    });
 
     const [payment, order] = await Promise.all([
       razorpay.payments.fetch(razorpay_payment_id),
@@ -103,7 +109,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Save the verified order in Supabase
+    // Save order in Supabase
     const databaseResponse = await fetch(
       `${supabaseUrl.replace(/\/$/, '')}/rest/v1/orders?on_conflict=razorpay_payment_id`,
       {
@@ -111,7 +117,6 @@ module.exports = async (req, res) => {
         headers: {
           'Content-Type': 'application/json',
           'apikey': supabaseKey,
-          'Authorization': `Bearer ${supabaseKey}`,
           'Prefer': 'resolution=ignore-duplicates,return=minimal'
         },
         body: JSON.stringify({
@@ -128,7 +133,11 @@ module.exports = async (req, res) => {
 
     if (!databaseResponse.ok) {
       const errorDetails = await databaseResponse.text();
-      console.error('Supabase order save failed:', errorDetails);
+
+      console.error(
+        'Supabase order save failed:',
+        errorDetails
+      );
 
       return res.status(500).json({
         verified: false,
