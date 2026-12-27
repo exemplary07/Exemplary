@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | EXEMPLARY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      padding: 55px 35px;
+      border: 1px solid #292929;
+      background: #101010;
+      border-radius: 5px;
+    }
+
+    .logo {
+      font-size: 21px;
+      letter-spacing: 6px;
+      margin-bottom: 48px;
+    }
+
+    .check {
+      width: 66px;
+      height: 66px;
+      border: 1px solid #b9a477;
+      color: #b9a477;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 28px;
+    }
+
+    .eyebrow {
+      color: #b9a477;
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .details {
+      text-align: left;
+      border-top: 1px solid #292929;
+      border-bottom: 1px solid #292929;
+      padding: 23px 0;
+      margin-bottom: 30px;
+    }
+
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 13px 0;
+      font-size: 13px;
+    }
+
+    .detail span:first-child { color: #888; }
+    .detail span:last-child {
+      color: #eee;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .button {
+      display: inline-block;
+      background: #eee;
+      color: #111;
+      text-decoration: none;
+      padding: 16px 30px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 10px;
+    }
+
+    .footer {
+      color: #666;
+      font-size: 11px;
+      margin-top: 35px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 480px) {
+      .container { padding: 40px 20px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">E✦EXEMPLARY</div>
+
+    <div class="check">✓</div>
+
+    <div class="eyebrow">PAYMENT CONFIRMED</div>
+    <h1>Thank You.</h1>
+
+    <p class="description">
+      Your payment has been successfully verified.<br>
+      Your order has been received by EXEMPLARY.
+    </p>
+
+    <div class="details">
+      <div class="detail">
+        <span>Payment status</span>
+        <span>Successful</span>
+      </div>
+      <div class="detail">
+        <span>Payment ID</span>
+        <span id="paymentId">Loading...</span>
+      </div>
+      <div class="detail">
+        <span>Order ID</span>
+        <span id="orderId">Loading...</span>
+      </div>
+    </div>
+
+    <a href="index.html" class="button">CONTINUE SHOPPING</a>
+
+    <p class="footer">
+      BUILT WITH INTENT.<br>
+      Thank you for choosing EXEMPLARY.
+    </p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    document.getElementById("paymentId").textContent =
+      params.get("payment_id") || "Not available";
+
+    document.getElementById("orderId").textContent =
+      params.get("order_id") || "Not available";
+  </script>
+</body>
+</html>
