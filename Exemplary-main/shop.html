@@ -68,6 +68,120 @@
     .product-art, .product-art img { min-height: 260px; }
     .product-info { padding: 22px; }
 }
+
+/* CUSTOMER DETAILS CHECKOUT */
+.checkout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+}
+.checkout-overlay[hidden] {
+    display: none;
+}
+.checkout-box {
+    width: 100%;
+    max-width: 510px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #101010;
+    border: 1px solid #393939;
+    padding: 30px;
+    color: #fff;
+    position: relative;
+}
+.checkout-box h2 {
+    font-family: 'Manrope',sans-serif;
+    font-size: 25px;
+    margin: 8px 0;
+}
+.checkout-box > p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.checkout-close {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+}
+.checkout-product {
+    padding: 13px;
+    background: #191919;
+    border: 1px solid #333;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+.checkout-field {
+    margin-bottom: 15px;
+}
+.checkout-field label {
+    display: block;
+    color: #ddd;
+    font-size: 12px;
+    margin-bottom: 7px;
+    letter-spacing: .5px;
+}
+.checkout-field input,
+.checkout-field textarea {
+    display: block;
+    width: 100%;
+    background: #090909;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 13px;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 14px;
+    border-radius: 0;
+    outline: none;
+}
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    border-color: #bbb;
+}
+.checkout-field textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+.checkout-submit {
+    width: 100%;
+    padding: 15px;
+    background: #e5e5e5;
+    color: #080808;
+    border: none;
+    font-family: 'Manrope',sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+.checkout-submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.checkout-secure {
+    text-align: center;
+    color: #888;
+    font-size: 11px;
+    margin-top: 13px;
+}
+@media(max-width:480px) {
+    .checkout-box { padding: 23px 18px; }
+}
 </style>
 </head>
 
@@ -193,6 +307,82 @@
 
 </main>
 
+<!-- CUSTOMER DETAILS FORM -->
+<div class="checkout-overlay" id="checkoutOverlay" hidden>
+    <div class="checkout-box" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+
+        <button type="button" class="checkout-close" id="closeCheckout" aria-label="Close">×</button>
+
+        <div class="eyebrow">EXEMPLARY CHECKOUT</div>
+        <h2 id="checkoutTitle">DELIVERY DETAILS</h2>
+        <p>Please enter your details carefully. We need these details to process and deliver your order.</p>
+
+        <div class="checkout-product">
+            <span id="selectedProductName">Selected product</span>
+            <strong id="selectedProductPrice">₹0</strong>
+        </div>
+
+        <form id="customerForm">
+
+            <div class="checkout-field">
+                <label for="customerName">FULL NAME *</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="customerEmail">EMAIL ADDRESS *</label>
+                <input
+                    type="email"
+                    id="customerEmail"
+                    name="customerEmail"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    maxlength="150"
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="customerPhone">10-DIGIT MOBILE NUMBER *</label>
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    placeholder="Enter your mobile number"
+                    autocomplete="tel-national"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="shippingAddress">COMPLETE DELIVERY ADDRESS *</label>
+                <textarea
+                    id="shippingAddress"
+                    name="shippingAddress"
+                    placeholder="House / Flat number, building, street, area, city, state and PIN code"
+                    autocomplete="street-address"
+                    maxlength="1000"
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="checkout-submit" id="continuePayment">
+                CONTINUE TO PAYMENT →
+            </button>
+
+        </form>
+
+        <div class="checkout-secure">SECURE PAYMENT POWERED BY RAZORPAY</div>
+    </div>
+</div>
+
 <footer>
     <a class="brand" href="index.html">
         <span class="brand-mark">E<span>✦</span></span>
@@ -203,109 +393,217 @@
 </footer>
 
 <script>
-const productNames = {
-    'classic-black': 'Classic Black',
-    'metallic-black': 'Metallic Black',
-    'metallic-premium': 'Metallic Premium',
-    'signature-collection': 'Signature Collection'
+const products = {
+    'classic-black': {
+        name: 'Classic Black',
+        price: '₹599'
+    },
+    'metallic-black': {
+        name: 'Metallic Black',
+        price: '₹799'
+    },
+    'metallic-premium': {
+        name: 'Metallic Premium',
+        price: '₹899'
+    },
+    'signature-collection': {
+        name: 'Signature Collection',
+        price: '₹999'
+    }
 };
 
 const message = document.getElementById('paymentMessage');
+const overlay = document.getElementById('checkoutOverlay');
+const customerForm = document.getElementById('customerForm');
+const continueButton = document.getElementById('continuePayment');
+
+let selectedProductId = null;
 
 function showMessage(text, kind = '') {
     message.className = 'payment-message ' + kind;
     message.textContent = text;
 }
 
+function openCustomerForm(productId) {
+    selectedProductId = productId;
+
+    document.getElementById('selectedProductName').textContent =
+        products[productId].name;
+
+    document.getElementById('selectedProductPrice').textContent =
+        products[productId].price;
+
+    customerForm.reset();
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    document.getElementById('customerName').focus();
+}
+
+function closeCustomerForm() {
+    if (continueButton.disabled) return;
+
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+}
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
-document.querySelectorAll('.buy-button').forEach(button =>
-    button.addEventListener('click', async () => {
+document.querySelectorAll('.buy-button').forEach(button => {
+    button.addEventListener('click', () => {
+        openCustomerForm(button.dataset.product);
+    });
+});
 
-        const productId = button.dataset.product;
-        button.disabled = true;
-        button.textContent = 'PREPARING CHECKOUT…';
+document.getElementById('closeCheckout').addEventListener('click', closeCustomerForm);
+
+overlay.addEventListener('click', event => {
+    if (event.target === overlay) {
+        closeCustomerForm();
+    }
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !overlay.hidden) {
+        closeCustomerForm();
+    }
+});
+
+customerForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!selectedProductId || !products[selectedProductId]) {
+        showMessage('Please select a valid product.', 'error');
+        return;
+    }
+
+    const customer = {
+        customerName: document.getElementById('customerName').value.trim(),
+        customerEmail: document.getElementById('customerEmail').value.trim(),
+        customerPhone: document.getElementById('customerPhone').value.trim(),
+        shippingAddress: document.getElementById('shippingAddress').value.trim()
+    };
+
+    if (
+        !customer.customerName ||
+        !customer.customerEmail ||
+        !customer.customerPhone ||
+        !customer.shippingAddress
+    ) {
+        showMessage('Please complete all delivery details.', 'error');
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(customer.customerPhone)) {
+        showMessage('Please enter a valid 10-digit mobile number.', 'error');
+        return;
+    }
+
+    continueButton.disabled = true;
+    continueButton.textContent = 'PREPARING PAYMENT…';
+
+    try {
         showMessage('Creating your secure order…');
 
-        try {
-            const response = await fetch('/api/create-order', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({productId})
-            });
+        const response = await fetch('/api/create-order', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                productId: selectedProductId,
+                ...customer
+            })
+        });
 
-            const order = await response.json();
+        const order = await response.json();
 
-            if (!response.ok) {
-                throw new Error(order.error || 'Could not start checkout.');
-            }
-
-            const checkout = new Razorpay({
-                key: order.key_id,
-                amount: order.amount,
-                currency: order.currency,
-                name: 'EXEMPLARY',
-                description: productNames[productId],
-                order_id: order.order_id,
-                theme: {color: '#c7c7c7'},
-
-                handler: async function(result) {
-                    showMessage('Payment received. Verifying securely…');
-
-                    try {
-                        const verify = await fetch('/api/verify-payment', {
-                            method: 'POST',
-                            headers: {'Content-Type': 'application/json'},
-                            body: JSON.stringify({...result, productId})
-                        });
-
-                        const data = await verify.json();
-
-                        if (!verify.ok || !data.verified) {
-                            throw new Error(data.error || 'Verification failed.');
-                        }
-
-                        // Redirect only after server-side verification succeeds.
-                        window.location.href =
-                            'success.html?payment_id=' +
-                            encodeURIComponent(data.payment_id) +
-                            '&order_id=' +
-                            encodeURIComponent(data.order_id);
-
-                    } catch(e) {
-                        showMessage(
-                            'Payment verification or order saving failed. Do not pay again. Contact support with your payment ID: ' +
-                            result.razorpay_payment_id + '.',
-                            'error'
-                        );
-                    }
-                },
-
-                modal: {
-                    ondismiss: () =>
-                        showMessage('Checkout closed. No order confirmation was created.')
-                }
-            });
-
-            checkout.on('payment.failed', e =>
-                showMessage(
-                    'Payment was not completed: ' +
-                    (e.error?.description || 'Please try again or contact support.'),
-                    'error'
-                )
-            );
-
-            checkout.open();
-
-        } catch(e) {
-            showMessage(e.message, 'error');
-
-        } finally {
-            button.disabled = false;
-            button.innerHTML = 'BUY NOW <span>→</span>';
+        if (!response.ok) {
+            throw new Error(order.error || 'Could not start checkout.');
         }
-    })
-);
+
+        if (!window.Razorpay) {
+            throw new Error('Payment checkout could not load. Please refresh and try again.');
+        }
+
+        const checkout = new Razorpay({
+            key: order.key_id,
+            amount: order.amount,
+            currency: order.currency,
+            name: 'EXEMPLARY',
+            description: products[selectedProductId].name,
+            order_id: order.order_id,
+
+            prefill: {
+                name: customer.customerName,
+                email: customer.customerEmail,
+                contact: customer.customerPhone
+            },
+
+            theme: {color: '#c7c7c7'},
+
+            handler: async function(result) {
+                showMessage('Payment received. Verifying securely…');
+
+                try {
+                    const verify = await fetch('/api/verify-payment', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            ...result,
+                            productId: selectedProductId,
+                            shippingAddress: customer.shippingAddress
+                        })
+                    });
+
+                    const data = await verify.json();
+
+                    if (!verify.ok || !data.verified) {
+                        throw new Error(data.error || 'Verification failed.');
+                    }
+
+                    // Redirect only after server verification succeeds.
+                    window.location.href =
+                        'success.html?payment_id=' +
+                        encodeURIComponent(data.payment_id) +
+                        '&order_id=' +
+                        encodeURIComponent(data.order_id);
+
+                } catch(error) {
+                    showMessage(
+                        'Payment verification or order saving failed. Do not pay again. Contact support with your payment ID: ' +
+                        result.razorpay_payment_id + '.',
+                        'error'
+                    );
+                }
+            },
+
+            modal: {
+                ondismiss: () => {
+                    showMessage('Checkout closed. You have not received an order confirmation.');
+                }
+            }
+        });
+
+        checkout.on('payment.failed', event => {
+            showMessage(
+                'Payment was not completed: ' +
+                (event.error?.description || 'Please try again or contact support.'),
+                'error'
+            );
+        });
+
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+
+        checkout.open();
+
+    } catch(error) {
+        showMessage(error.message || 'Something went wrong. Please try again.', 'error');
+
+    } finally {
+        continueButton.disabled = false;
+        continueButton.textContent = 'CONTINUE TO PAYMENT →';
+    }
+});
 </script>
 
 </body>
