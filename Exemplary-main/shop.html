@@ -16,13 +16,11 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <style>
-/* PRODUCT IMAGE LAYOUT */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 22px;
 }
-
 .product-card {
     min-width: 0;
     overflow: hidden;
@@ -30,7 +28,6 @@
     grid-template-columns: 1fr 1fr;
     align-items: stretch;
 }
-
 .product-art {
     min-width: 0;
     min-height: 300px;
@@ -41,7 +38,6 @@
     place-items: center;
     background: radial-gradient(ellipse,#252525,#090909 75%);
 }
-
 .product-art img {
     display: block;
     width: 100%;
@@ -53,7 +49,6 @@
     position: absolute;
     inset: 0;
 }
-
 .product-info {
     min-width: 0;
     display: flex;
@@ -61,38 +56,17 @@
     justify-content: center;
     padding: 25px;
 }
-
-.product-info p {
-    line-height: 1.7;
-}
-
-.product-info .price {
-    margin-top: 15px;
-}
-
-.product-disclaimer {
-    line-height: 1.8;
-}
+.product-info p { line-height: 1.7; }
+.product-info .price { margin-top: 15px; }
+.product-disclaimer { line-height: 1.8; }
 
 @media(max-width:850px) {
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
+    .product-grid { grid-template-columns: 1fr; }
 }
-
 @media(max-width:620px) {
-    .product-card {
-        grid-template-columns: 1fr;
-    }
-
-    .product-art,
-    .product-art img {
-        min-height: 260px;
-    }
-
-    .product-info {
-        padding: 22px;
-    }
+    .product-card { grid-template-columns: 1fr; }
+    .product-art, .product-art img { min-height: 260px; }
+    .product-info { padding: 22px; }
 }
 </style>
 </head>
@@ -102,21 +76,15 @@
 <header class="site-header">
     <a class="brand" href="index.html">
         <span class="brand-mark">E<span>✦</span></span>
-        <span>
-            <b>EXEMPLARY</b>
-            <small>BUILT WITH INTENT.</small>
-        </span>
+        <span><b>EXEMPLARY</b><small>BUILT WITH INTENT.</small></span>
     </a>
-
     <nav>
         <a href="index.html">HOME</a>
         <a class="active" href="shop.html">SHOP PRODUCTS</a>
         <a href="index.html#about">ABOUT</a>
         <a href="index.html#support">SUPPORT</a>
     </nav>
-
     <a class="header-cta" href="index.html#support">CONTACT ↗</a>
-
     <button class="mobile-menu" aria-label="Open menu"
         onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
 </header>
@@ -142,75 +110,55 @@
 
     <div class="product-grid">
 
-        <!-- CLASSIC BLACK -->
         <article class="product-card">
             <div class="product-art">
-                <img src="assets/wallet-holder-hero.png"
-                     alt="EXEMPLARY Classic Black Card Holder">
+                <img src="assets/wallet-holder-hero.png" alt="EXEMPLARY Classic Black Card Holder">
             </div>
-
             <div class="product-info">
                 <div class="product-kicker">EVERYDAY ESSENTIAL</div>
                 <h3>Classic Black</h3>
                 <p>A clean, understated black card-holder design for everyday carry.</p>
                 <div class="price">₹599</div>
-                <button class="buy-button" data-product="classic-black">
-                    BUY NOW <span>→</span>
-                </button>
+                <button class="buy-button" data-product="classic-black">BUY NOW <span>→</span></button>
             </div>
         </article>
 
-        <!-- METALLIC BLACK -->
         <article class="product-card">
             <div class="product-art">
-                <img src="assets/metallic-black.jpg"
-                     alt="EXEMPLARY Metallic Black Card Holder">
+                <img src="assets/metallic-black.jpg" alt="EXEMPLARY Metallic Black Card Holder">
             </div>
-
             <div class="product-info">
                 <div class="product-kicker">DARK METALLIC FINISH</div>
                 <h3>Metallic Black</h3>
                 <p>A sharper black-on-black look with a metallic-inspired finish.</p>
                 <div class="price">₹799</div>
-                <button class="buy-button" data-product="metallic-black">
-                    BUY NOW <span>→</span>
-                </button>
+                <button class="buy-button" data-product="metallic-black">BUY NOW <span>→</span></button>
             </div>
         </article>
 
-        <!-- METALLIC PREMIUM -->
         <article class="product-card">
             <div class="product-art">
-                <img src="assets/metallic-premium.jpg"
-                     alt="EXEMPLARY Metallic Premium Card Holder">
+                <img src="assets/metallic-premium.jpg" alt="EXEMPLARY Metallic Premium Card Holder">
             </div>
-
             <div class="product-info">
                 <div class="product-kicker">BRUSHED SILVER LOOK</div>
                 <h3>Metallic Premium</h3>
                 <p>A refined silver metallic-inspired finish with a premium, minimal look.</p>
                 <div class="price">₹899</div>
-                <button class="buy-button" data-product="metallic-premium">
-                    BUY NOW <span>→</span>
-                </button>
+                <button class="buy-button" data-product="metallic-premium">BUY NOW <span>→</span></button>
             </div>
         </article>
 
-        <!-- SIGNATURE COLLECTION -->
         <article class="product-card">
             <div class="product-art">
-                <img src="assets/signature-collection.jpg"
-                     alt="EXEMPLARY Signature Collection Card Holder">
+                <img src="assets/signature-collection.jpg" alt="EXEMPLARY Signature Collection Card Holder">
             </div>
-
             <div class="product-info">
                 <div class="product-kicker">EXCLUSIVE DESIGN</div>
                 <h3>Signature Collection</h3>
                 <p>A distinctive dark finish and signature identity for a standout everyday style.</p>
                 <div class="price">₹999</div>
-                <button class="buy-button" data-product="signature-collection">
-                    BUY NOW <span>→</span>
-                </button>
+                <button class="buy-button" data-product="signature-collection">BUY NOW <span>→</span></button>
             </div>
         </article>
 
@@ -223,8 +171,7 @@
         *Payment methods displayed at checkout depend on Razorpay account eligibility.
     </p>
 
-    <div id="paymentMessage" class="payment-message"
-         role="status" aria-live="polite"></div>
+    <div id="paymentMessage" class="payment-message" role="status" aria-live="polite"></div>
 
 </section>
 
@@ -237,7 +184,6 @@
             Never share your OTP, UPI PIN or card PIN with anyone.
         </p>
     </div>
-
     <div class="pay-methods">
         <span>UPI</span>
         <span>DEBIT / CREDIT CARD</span>
@@ -250,14 +196,9 @@
 <footer>
     <a class="brand" href="index.html">
         <span class="brand-mark">E<span>✦</span></span>
-        <span>
-            <b>EXEMPLARY</b>
-            <small>BUILT WITH INTENT.</small>
-        </span>
+        <span><b>EXEMPLARY</b><small>BUILT WITH INTENT.</small></span>
     </a>
-
     <span>© <span id="year"></span> EXEMPLARY. ALL RIGHTS RESERVED.</span>
-
     <span><a href="mailto:exemplary07@gmail.com">SUPPORT ↗</a></span>
 </footer>
 
@@ -324,16 +265,16 @@ document.querySelectorAll('.buy-button').forEach(button =>
                             throw new Error(data.error || 'Verification failed.');
                         }
 
-                        showMessage(
-                            'Payment signature verified. Payment ID: ' +
-                            result.razorpay_payment_id +
-                            '. Please contact EXEMPLARY to confirm fulfilment. Keep this payment ID safe.',
-                            'success'
-                        );
+                        // Redirect only after server-side verification succeeds.
+                        window.location.href =
+                            'success.html?payment_id=' +
+                            encodeURIComponent(data.payment_id) +
+                            '&order_id=' +
+                            encodeURIComponent(data.order_id);
 
                     } catch(e) {
                         showMessage(
-                            'We could not verify this payment on the website. Do not pay again. Contact support with your payment ID: ' +
+                            'Payment verification or order saving failed. Do not pay again. Contact support with your payment ID: ' +
                             result.razorpay_payment_id + '.',
                             'error'
                         );
