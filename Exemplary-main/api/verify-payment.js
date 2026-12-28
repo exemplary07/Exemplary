@@ -9,6 +9,15 @@ const PRODUCTS = {
   'signature-collection': { name: 'Signature Collection', amount: 99900 }
 };
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     return res.status(405).json({
@@ -96,7 +105,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Get customer details from the Razorpay order
+    // Get customer details from Razorpay order
     const customerName = order.notes?.customer_name;
     const customerEmail = order.notes?.customer_email;
     const customerPhone = order.notes?.customer_phone;
@@ -108,7 +117,7 @@ module.exports = async (req, res) => {
       });
     }
 
-    // Save verified order and customer delivery details
+    // Save verified order to Supabase
     const databaseResponse = await fetch(
       `${supabaseUrl.replace(/\/$/, '')}/rest/v1/orders?on_conflict=razorpay_payment_id`,
       {
@@ -117,7 +126,7 @@ module.exports = async (req, res) => {
           'Content-Type': 'application/json',
           'apikey': supabaseKey,
           'Authorization': `Bearer ${supabaseKey}`,
-          'Prefer': 'resolution=ignore-duplicates,return=minimal'
+          'Prefer': 'resolution=ignore-duplicates,return=representation'
         },
         body: JSON.stringify({
           razorpay_order_id,
@@ -145,10 +154,80 @@ module.exports = async (req, res) => {
       });
     }
 
+    const savedRows = await databaseResponse.json();
+    const isNewOrder = Array.isArray(savedRows) && savedRows.length > 0;
+
+    // Send a test confirmation email only for a newly saved order
+    let emailSent = false;
+
+    if (isNewOrder) {
+      const resendKey = process.env.RESEND_API_KEY;
+      const testEmail = process.env.RESEND_TEST_EMAIL;
+
+      if (resendKey && testEmail) {
+        try {
+          const emailResponse = await fetch(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${resendKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                from: 'EXEMPLARY <onboarding@resend.dev>',
+                to: [testEmail],
+                subject: 'EXEMPLARY - Test Order Confirmation',
+                html: `
+                  <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#222">
+                    <h2>EXEMPLARY</h2>
+                    <h3>Test order confirmation</h3>
+                    <p>Hello,</p>
+                    <p>Your test order confirmation email is working!</p>
+                    <p><strong>Customer:</strong> ${escapeHtml(customerName)}</p>
+                    <p><strong>Product:</strong> ${escapeHtml(product.name)}</p>
+                    <p><strong>Amount:</strong> ₹${(product.amount / 100).toFixed(2)}</p>
+                    <p><strong>Payment ID:</strong> ${escapeHtml(razorpay_payment_id)}</p>
+                    <p><strong>Order ID:</strong> ${escapeHtml(razorpay_order_id)}</p>
+                    <p>This is a test email sent to the store owner's email address.</p>
+                    <p>Thank you,<br>EXEMPLARY</p>
+                  </div>
+                `,
+                text: `EXEMPLARY Test Order Confirmation
+
+Your test email is working!
+
+Customer: ${customerName}
+Product: ${product.name}
+Amount: INR ${(product.amount / 100).toFixed(2)}
+Payment ID: ${razorpay_payment_id}
+Order ID: ${razorpay_order_id}
+
+This is a test email sent to the store owner's email address.`
+              })
+            }
+          );
+
+          if (!emailResponse.ok) {
+            const emailError = await emailResponse.text();
+            console.error('Resend email failed:', emailError);
+          } else {
+            emailSent = true;
+            console.log('Test confirmation email sent successfully.');
+          }
+        } catch (emailError) {
+          console.error('Email notification failed:', emailError);
+        }
+      } else {
+        console.error('Resend configuration is missing.');
+      }
+    }
+
     return res.status(200).json({
       verified: true,
       payment_id: razorpay_payment_id,
-      order_id: razorpay_order_id
+      order_id: razorpay_order_id,
+      email_sent: emailSent
     });
 
   } catch (error) {
